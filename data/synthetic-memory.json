@@ -27,6 +27,14 @@
       "failure_class": "AUTHORIZATION_REGRESSION",
       "fix_id": "FIX-0107-A",
       "validation_id": "EVAL-0051"
+    },
+    {
+      "id": "RUN-0224",
+      "task_class": "retry_policy",
+      "outcome": "FAIL",
+      "failure_class": "UNBOUNDED_NON_IDEMPOTENT_RETRY",
+      "fix_id": "FIX-0224-A",
+      "validation_id": "EVAL-0062"
     }
   ]
 }

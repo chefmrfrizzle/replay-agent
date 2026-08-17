@@ -14,3 +14,11 @@ test("benchmark contains near-match and unrelated cases", () => {
   assert.ok(data.tasks.some((t) => t.near_match));
   assert.ok(data.tasks.some((t) => t.class.startsWith("unrelated_")));
 });
+
+test("synthetic memory covers each demonstrated failure class", () => {
+  const data = JSON.parse(fs.readFileSync("data/synthetic-memory.json", "utf8"));
+  const classes = new Set(data.records.map((record) => record.task_class));
+  assert.ok(classes.has("schema_migration"));
+  assert.ok(classes.has("authorization_refactor"));
+  assert.ok(classes.has("retry_policy"));
+});

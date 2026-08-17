@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const items = [
   ["Overview", "/"],
@@ -9,6 +12,7 @@ const items = [
 ];
 
 export function Nav() {
+  const pathname = usePathname();
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -20,7 +24,14 @@ export function Nav() {
       </div>
       <nav>
         {items.map(([label, href]) => (
-          <Link key={href} href={href} className="navItem">{label}</Link>
+          <Link
+            key={href}
+            href={href}
+            className={`navItem ${pathname === href ? "navItemActive" : ""}`}
+            aria-current={pathname === href ? "page" : undefined}
+          >
+            {label}
+          </Link>
         ))}
       </nav>
       <div className="sidebarFoot">

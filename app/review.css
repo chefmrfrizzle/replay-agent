@@ -1,0 +1,25 @@
+.navItem {
+  border: 1px solid transparent;
+}
+
+.navItemActive {
+  background: #121b27;
+  border-color: #263548;
+  color: white;
+}
+
+.phaseRailBaseline {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .phaseRailBaseline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .phaseRailBaseline {
+    grid-template-columns: 1fr;
+  }
+}

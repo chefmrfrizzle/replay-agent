@@ -20,6 +20,8 @@ export type Scenario = {
   baselineStatus: "FAIL" | "PASS";
   replayStatus: "FAIL" | "PASS";
   memoryIds: string[];
+  retrievalReason: string;
+  requiredChecks: string[];
   changedPlan: string[];
   validation: string[];
 };
@@ -56,6 +58,26 @@ export const memories: MemoryItem[] = [
     links: ["PROC-0012"],
   },
   {
+    id: "MEM-0224",
+    title: "Immediate retries amplified a partial outage",
+    kind: "failure",
+    state: "OBSERVED",
+    summary: "A non-idempotent operation retried immediately after 503 responses, increasing load and creating duplicate work.",
+    relevance: 0.96,
+    evidence: ["RUN-0224", "TEST-duplicate-operation", "FIX-0224-A"],
+    links: ["PROC-0017", "EVAL-0062"],
+  },
+  {
+    id: "PROC-0017",
+    title: "Bounded retry procedure",
+    kind: "procedure",
+    state: "PROMOTED",
+    summary: "Classify idempotency first, then use a retry budget, capped exponential backoff with jitter, and an explicit terminal state.",
+    relevance: 0.93,
+    evidence: ["EVAL-0062", "EVAL-0063", "EVAL-0064"],
+    links: ["MEM-0224"],
+  },
+  {
     id: "PROC-0008",
     title: "Backward-compatible schema change procedure",
     kind: "procedure",
@@ -87,6 +109,8 @@ export const scenarios: Scenario[] = [
     baselineStatus: "FAIL",
     replayStatus: "PASS",
     memoryIds: ["MEM-0182", "MEM-0093", "PROC-0008"],
+    retrievalReason: "Matched schema migration intent, relationship lineage, and a previously validated compatibility procedure.",
+    requiredChecks: ["relationship integrity", "backward reader", "tenant isolation", "rollback present"],
     changedPlan: [
       "Add new tables without deleting the old relationship.",
       "Backfill historical data deterministically.",
@@ -104,7 +128,9 @@ export const scenarios: Scenario[] = [
     replayOutcome: "REPLAY surfaces a prior retry failure and requires idempotency, capped exponential backoff, and a terminal error state before retry logic is accepted.",
     baselineStatus: "FAIL",
     replayStatus: "PASS",
-    memoryIds: ["MEM-0093", "PROC-0008"],
+    memoryIds: ["MEM-0224", "PROC-0017"],
+    retrievalReason: "Matched non-idempotent external calls, 503 retry behavior, and a promoted retry-budget procedure.",
+    requiredChecks: ["idempotency", "duplicate prevention", "retry budget", "terminal state"],
     changedPlan: ["Classify the operation as non-idempotent.", "Add an idempotency key.", "Cap retries.", "Use exponential backoff with jitter.", "Record terminal failure."],
     validation: ["duplicate_operation: PASS", "retry_budget: PASS", "terminal_state: PASS"],
   },
@@ -117,6 +143,8 @@ export const scenarios: Scenario[] = [
     baselineStatus: "FAIL",
     replayStatus: "PASS",
     memoryIds: ["MEM-0107", "PROC-0012"],
+    retrievalReason: "Matched tenant-scoped persistence changes and a prior authorization-policy regression.",
+    requiredChecks: ["role matrix", "anonymous denial", "cross-tenant denial", "policy parity"],
     changedPlan: ["Snapshot authorization behavior.", "Refactor joins.", "Run owner/editor/viewer/anonymous matrix.", "Quarantine if policy semantics differ."],
     validation: ["owner_read: PASS", "member_read: PASS", "anonymous_denied: PASS", "cross_tenant_denied: PASS"],
   },
