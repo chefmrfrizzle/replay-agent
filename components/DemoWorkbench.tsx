@@ -48,7 +48,7 @@ export function DemoWorkbench() {
     <div className="workbench">
       <section className="panel taskPanel">
         <div className="sectionHead"><h2>Task</h2><span>synthetic · no external actions</span></div>
-        <div className="scenarioTabs" aria-label="Choose a synthetic scenario">
+        <div className="scenarioTabs" role="group" aria-label="Choose a synthetic scenario">
           {scenarios.map((item) => (
             <button
               type="button"
@@ -63,7 +63,7 @@ export function DemoWorkbench() {
         </div>
         <p className="taskText">{scenario.task}</p>
         <div className="runControls">
-          <div className="modeSwitch" aria-label="Choose agent mode">
+          <div className="modeSwitch" role="group" aria-label="Choose agent mode">
             <button type="button" className={!isReplay ? "active" : ""} aria-pressed={!isReplay} onClick={() => reset(scenarioId, "baseline")}>Baseline agent</button>
             <button type="button" className={isReplay ? "active" : ""} aria-pressed={isReplay} onClick={() => reset(scenarioId, "replay")}>REPLAY-assisted</button>
           </div>
