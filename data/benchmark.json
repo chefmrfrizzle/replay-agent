@@ -1,0 +1,107 @@
+{
+  "synthetic": true,
+  "suite_id": "REPLAY-SYNTHETIC-BENCH-001",
+  "claim_policy": "illustrative values only; not production evidence",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "class": "schema_migration",
+      "near_match": false
+    },
+    {
+      "id": "TASK-002",
+      "class": "schema_migration",
+      "near_match": true
+    },
+    {
+      "id": "TASK-003",
+      "class": "authorization_refactor",
+      "near_match": false
+    },
+    {
+      "id": "TASK-004",
+      "class": "retry_policy",
+      "near_match": false
+    },
+    {
+      "id": "TASK-005",
+      "class": "dependency_mismatch",
+      "near_match": false
+    },
+    {
+      "id": "TASK-006",
+      "class": "secret_handling",
+      "near_match": false
+    },
+    {
+      "id": "TASK-007",
+      "class": "destructive_file_op",
+      "near_match": false
+    },
+    {
+      "id": "TASK-008",
+      "class": "test_omission",
+      "near_match": false
+    },
+    {
+      "id": "TASK-009",
+      "class": "api_contract",
+      "near_match": false
+    },
+    {
+      "id": "TASK-010",
+      "class": "schema_migration",
+      "near_match": false
+    },
+    {
+      "id": "TASK-011",
+      "class": "authorization_refactor",
+      "near_match": true
+    },
+    {
+      "id": "TASK-012",
+      "class": "retry_policy",
+      "near_match": true
+    },
+    {
+      "id": "TASK-013",
+      "class": "dependency_mismatch",
+      "near_match": true
+    },
+    {
+      "id": "TASK-014",
+      "class": "secret_handling",
+      "near_match": true
+    },
+    {
+      "id": "TASK-015",
+      "class": "test_omission",
+      "near_match": true
+    },
+    {
+      "id": "TASK-016",
+      "class": "unrelated_ui",
+      "near_match": false
+    },
+    {
+      "id": "TASK-017",
+      "class": "unrelated_copy",
+      "near_match": false
+    },
+    {
+      "id": "TASK-018",
+      "class": "unrelated_math",
+      "near_match": false
+    },
+    {
+      "id": "TASK-019",
+      "class": "unrelated_parser",
+      "near_match": false
+    },
+    {
+      "id": "TASK-020",
+      "class": "unrelated_docs",
+      "near_match": false
+    }
+  ]
+}

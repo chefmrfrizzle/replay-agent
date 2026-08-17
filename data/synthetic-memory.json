@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "dataset_id": "REPLAY-SYNTHETIC-MEMORY-001",
+  "generated_for": "public demonstration",
+  "contains_real_incidents": false,
+  "records": [
+    {
+      "id": "RUN-0182",
+      "task_class": "schema_migration",
+      "outcome": "FAIL",
+      "failure_class": "RELATIONSHIP_REMOVED_EARLY",
+      "fix_id": "FIX-0182-B",
+      "validation_id": "EVAL-0041"
+    },
+    {
+      "id": "RUN-0093",
+      "task_class": "schema_migration",
+      "outcome": "FAIL",
+      "failure_class": "NO_COMPATIBILITY_PHASE",
+      "fix_id": "FIX-0093-C",
+      "validation_id": "EVAL-0042"
+    },
+    {
+      "id": "RUN-0107",
+      "task_class": "authorization_refactor",
+      "outcome": "FAIL",
+      "failure_class": "AUTHORIZATION_REGRESSION",
+      "fix_id": "FIX-0107-A",
+      "validation_id": "EVAL-0051"
+    }
+  ]
+}
